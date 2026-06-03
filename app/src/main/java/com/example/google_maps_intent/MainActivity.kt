@@ -57,6 +57,31 @@ fun QueryBox(state: TextFieldState, modifier: Modifier = Modifier) {
 }
 
 @Composable
+fun ShowMapButton(modifier: Modifier = Modifier, onRedirect: () -> Unit) {
+	Button(
+		onClick = onRedirect,
+		colors = ButtonDefaults.buttonColors(
+			containerColor = Color(0xcf36013f),
+			contentColor = Color.White
+		),
+		modifier = modifier,
+		shape = RoundedCornerShape(2.dp)
+	) {
+		Text(
+			text = "Show map",
+			textAlign = TextAlign.Center
+		)
+	}
+}
+
+fun showMap(context: Context) {
+	val gmmIntentUri = Uri.parse("geo:0,0")
+	val mapIntent = Intent(Intent.ACTION_VIEW, gmmIntentUri)
+	mapIntent.setPackage("com.google.android.apps.maps")
+	context.startActivity(mapIntent)
+}
+
+@Composable
 fun RedirectButton(modifier: Modifier = Modifier, onRedirect: () -> Unit) {
 	Button(
 		onClick = onRedirect,
@@ -68,7 +93,7 @@ fun RedirectButton(modifier: Modifier = Modifier, onRedirect: () -> Unit) {
 		shape = RoundedCornerShape(2.dp)
 	) {
 		Text(
-			text = "Search",
+			text = "Search location",
 			textAlign = TextAlign.Center
 		)
 	}
@@ -88,6 +113,9 @@ fun Main(modifier: Modifier) {
 
 	Column(modifier = modifier) {
 		QueryBox(state = state, Modifier.padding(24.dp).fillMaxWidth())
+		ShowMapButton(Modifier.padding(24.dp).fillMaxWidth()) {
+			showMap(context)
+		}
 		RedirectButton(Modifier.padding(24.dp).fillMaxWidth()) {
 			redirect(context, state.text.toString())
 		}
